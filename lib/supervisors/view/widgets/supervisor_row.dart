@@ -30,12 +30,13 @@ class SupervisorRow extends StatelessWidget {
             child: Row(
               children: [
                 const Icon(Icons.person_outline, size: 18, color: Colors.grey),
-
                 const SizedBox(width: 8),
-
-                Text(
-                  supervisor.name,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                Expanded(
+                  child: Text(
+                    supervisor.name,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                 ),
               ],
             ),
@@ -86,14 +87,15 @@ class SupervisorRow extends StatelessWidget {
                   size: 18,
                   color: Colors.grey,
                 ),
-
                 const SizedBox(width: 6),
-
-                Text(
-                  supervisor.areaDetails.isNotEmpty
-                      ? (supervisor.areaDetails[0].squareName ?? "غير محدد")
-                      : "لا يوجد مربع",
-                  style: const TextStyle(color: Colors.black87),
+                Expanded(
+                  child: Text(
+                    supervisor.areaDetails.isNotEmpty
+                        ? (supervisor.areaDetails[0].squareName ?? "غير محدد")
+                        : "لا يوجد مربع",
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.black87),
+                  ),
                 ),
               ],
             ),
@@ -117,7 +119,10 @@ class SupervisorRow extends StatelessWidget {
                             : "${supervisor.areaDetails[0].period ?? '-'} (${supervisor.areaDetails[0].startTime?.substring(0, 5) ?? '-'} - ${supervisor.areaDetails[0].endTime?.substring(0, 5) ?? '-'})")
                         : "-",
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Color(0xFF616161), fontSize: 13),
+                    style: const TextStyle(
+                      color: Color(0xFF616161),
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],
@@ -142,10 +147,14 @@ class SupervisorRow extends StatelessWidget {
               child: const Row(
                 children: [
                   Icon(Icons.edit_outlined, size: 18),
-
                   SizedBox(width: 6),
-
-                  Text("تعديل", style: TextStyle(fontWeight: FontWeight.w600)),
+                  Expanded(
+                    child: Text(
+                      "تعديل",
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
                 ],
               ),
             ),

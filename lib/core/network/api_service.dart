@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'dio_client.dart';
 
+//السيرفر (Laravel API) يفهم لغات معينة للطلبات تسمى (HTTP Methods)، وهذا الملف يوفرها لنا بشكل مرتب ومحمي.
 /// غلاف مركزي لعميل HTTP يوفر وسائط مكتوبة
-/// (GET, POST, PUT, DELETE, PATCH) على مثيل مشترك من [Dio].
+/// (GET, POST, PUT, DELETE, PATCH)
 class ApiService {
   final Dio _dio;
 

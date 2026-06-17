@@ -41,7 +41,6 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xfff6f8fb),
         body:
             viewModel.isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -133,7 +132,9 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
                                 const SizedBox(height: 4),
                                 Text(
                                   report.title,
-                                  style: const TextStyle(color: Color(0xFF616161)),
+                                  style: const TextStyle(
+                                    color: Color(0xFF616161),
+                                  ),
                                 ),
                               ],
                             ),
@@ -149,6 +150,7 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
                                           builder:
                                               (_) => ReportAssignmentPage(
                                                 reportId: widget.reportId,
+                                                reportType: report.type,
                                               ),
                                         ),
                                       );
@@ -210,9 +212,7 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
                               report.status == "Completed")
                             ElevatedButton.icon(
                               onPressed: () async {
-                                await viewModel.publishReport(
-                                  widget.reportId,
-                                );
+                                await viewModel.publishReport(widget.reportId);
                               },
                               icon: Icon(
                                 report.isPublished
@@ -385,6 +385,55 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
     );
   }
 
+  /// يعرض صورة مكبرة في صندوق حوار.
+  void _showImagePreview(BuildContext context, String imageUrl) {
+    showDialog(
+      context: context,
+      builder:
+          (context) => Dialog(
+            backgroundColor: Colors.transparent,
+            insetPadding: const EdgeInsets.all(10),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: InteractiveViewer(
+                    panEnabled: true,
+                    minScale: 0.5,
+                    maxScale: 4,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(
+                        imageUrl,
+                        fit: BoxFit.contain,
+                        errorBuilder:
+                            (context, error, stackTrace) => const Icon(
+                              Icons.broken_image,
+                              color: Colors.white,
+                              size: 50,
+                            ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.black54,
+                    child: IconButton(
+                      icon: const Icon(Icons.close, color: Colors.white),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+    );
+  }
+
   /// يبني بطاقة تعرض نتائج المعالجة من المشرف.
   Widget _buildProcessingResults(
     BuildContext context,
@@ -474,29 +523,58 @@ class _NotificationDetailsPageState extends State<NotificationDetailsPage> {
           ),
           const SizedBox(height: 8),
           if (notification.image.isNotEmpty)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                notification.image,
-                height: 250,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder:
-                    (context, error, stackTrace) => Container(
-                      height: 250,
-                      width: double.infinity,
-                      color: Colors.grey.shade100,
-                      child: const Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.broken_image, color: Colors.grey),
-                          Text(
-                            "تعذر تحميل صورة المعالجة",
-                            style: TextStyle(color: Color(0xFF616161), fontSize: 12),
-                          ),
-                        ],
+            GestureDetector(
+              onTap: () => _showImagePreview(context, notification!.image),
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Stack(
+                    children: [
+                      Image.network(
+                        notification.image,
+                        height: 250,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder:
+                            (context, error, stackTrace) => Container(
+                              height: 250,
+                              width: double.infinity,
+                              color: Colors.grey.shade100,
+                              child: const Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.broken_image, color: Colors.grey),
+                                  Text(
+                                    "تعذر تحميل صورة المعالجة",
+                                    style: TextStyle(
+                                      color: Color(0xFF616161),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                       ),
-                    ),
+                      Positioned(
+                        bottom: 10,
+                        left: 10,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.black54,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Icon(
+                            Icons.fullscreen,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             )
           else

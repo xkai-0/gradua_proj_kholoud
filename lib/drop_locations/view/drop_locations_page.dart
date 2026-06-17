@@ -40,12 +40,9 @@ class _DropLocationsPageState extends State<DropLocationsPage> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xfff6f8fb),
       body:
           viewModel.isLoading
-              ? const Center(
-                child: CircularProgressIndicator(),
-              )
+              ? const Center(child: CircularProgressIndicator())
               : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [

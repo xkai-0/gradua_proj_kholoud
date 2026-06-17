@@ -7,8 +7,9 @@ import '../../map/view/map_screen.dart';
 
 class ReportAssignmentPage extends StatefulWidget {
   final int? reportId;
+  final String? reportType;
 
-  const ReportAssignmentPage({super.key, this.reportId});
+  const ReportAssignmentPage({super.key, this.reportId, this.reportType});
 
   @override
   State<ReportAssignmentPage> createState() => _ReportAssignmentPageState();
@@ -22,6 +23,7 @@ class _ReportAssignmentPageState extends State<ReportAssignmentPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         context.read<AssignmentViewModel>().loadAssignmentSuggestion(
           widget.reportId!,
+          initialType: widget.reportType,
         );
       });
     }
@@ -32,7 +34,6 @@ class _ReportAssignmentPageState extends State<ReportAssignmentPage> {
     final vm = context.watch<AssignmentViewModel>();
 
     return Scaffold(
-      backgroundColor: const Color(0xfff6f8fb),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

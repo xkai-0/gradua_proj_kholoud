@@ -38,7 +38,6 @@ class _DashboardViewState extends State<DashboardView> {
     final vm = context.watch<DashboardViewModel>();
 
     return Scaffold(
-      backgroundColor: const Color(0xfff6f8fb),
       body: Row(
         children: [
           Sidebar(

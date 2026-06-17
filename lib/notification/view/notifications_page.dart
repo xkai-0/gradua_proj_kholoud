@@ -31,7 +31,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xfff6f8fb),
         body:
             viewModel.isLoading
                 ? const Center(child: CircularProgressIndicator())

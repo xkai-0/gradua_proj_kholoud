@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
+import 'package:web2/core/services/shared_pref.dart';
 import 'package:web2/report_assignment/data/assignment_model.dart';
 import 'assignment_service.dart';
 
@@ -41,16 +41,23 @@ class AssignmentRepository {
   Future<bool> sendAssignment({
     required int reportId,
     required int supervisorId,
+    int? squareId,
+    String? workType,
   }) async {
     try {
+      final String? token = await SharedPrefsService.getToken();
+
+      // نرسل فقط ما يطلبه التوثيق الرسمي ومطايق لحالة الأوتوماتيك
       final formData = FormData.fromMap({
-        "report_id": reportId,
-        "supervisor_id": supervisorId,
+        "report_id": reportId.toString(),
+        "supervisor_id": supervisorId.toString(),
+        if (token != null) "idToken": token,
       });
 
       final response = await _service.postAssignment(formData);
+
       return response.data['status'] == 'success';
-    } on DioException catch (e) {
+    } on DioException catch (_) {
       return false;
     } catch (e) {
       return false;

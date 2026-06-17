@@ -2,23 +2,23 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:web2/core/services/shared_pref.dart';
+//هذا الملف هو اللي يجهز لنا مكتبة Dio (المسؤولة عن الاتصالات بالسيرفر).
+// بدل ما كل مرة نكتب الرابط الأساسي للسيرفر والوقت، نجهز المندوب هنا بمواصفات ثابتة يطبقها على كل الطلبات.
 
-/// يهيئ عميل HTTP [Dio] بعنوان أساسي ومهلات زمنية ومعترض (interceptor)
-/// يرفق رمز Bearer تلقائيًا في كل طلب.
 class DioClient {
   late Dio dio;
 
-  /// ينشئ [DioClient] بخيارات أساسية ومعترض لرؤوس التوثيق.
   DioClient() {
     dio = Dio(
       BaseOptions(
-        baseUrl: 'https://medicalhouse-ye.net/api/',
+        baseUrl:
+            'https://medicalhouse-ye.net/api/', //هذا الرابط الأساسي (السيرفر) اللي كل الطلبات بتروح له تلقائياً
         connectTimeout: const Duration(seconds: 60),
         receiveTimeout: const Duration(seconds: 60),
         headers: {'Accept': 'application/json'},
       ),
     );
-
+    // لملف زي الحارس يتحقق من اي طلب يروح للسيرفر هل هو مصرح او لا وكمان يضيف التوكن في الهيدراذا الطلب يحتاج توكن
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

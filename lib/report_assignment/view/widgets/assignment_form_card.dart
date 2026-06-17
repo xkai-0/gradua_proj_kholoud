@@ -39,17 +39,31 @@ class AssignmentFormCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            InputDecorator(
-              decoration: _inputDecoration(),
-              child: Text(
-                vm.selectedArea.isNotEmpty
-                    ? vm.selectedArea
-                    : "لم يتم تحديد المنطقة بعد",
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
-                ),
+            DropdownButtonFormField<int>(
+              value:
+                  vm.allSquares.any((s) => s.id == vm.selectedSquareId)
+                      ? vm.selectedSquareId
+                      : null,
+              dropdownColor: Colors.white,
+              decoration: _inputDecoration().copyWith(
+                prefixIcon: const Icon(Icons.grid_view, color: Colors.blue),
+                hintText: "اختر المربع الجغرافي",
               ),
+              items:
+                  vm.allSquares.map((s) {
+                    final String displayLabel =
+                        s.label ?? s.squareName ?? s.square ?? "مربع ${s.id}";
+                    return DropdownMenuItem<int>(
+                      value: s.id,
+                      child: Text(displayLabel),
+                    );
+                  }).toList(),
+              onChanged: (v) {
+                if (v != null) {
+                  final square = vm.allSquares.firstWhere((s) => s.id == v);
+                  vm.setSquare(v, square.label ?? square.square ?? "مربع $v");
+                }
+              },
             ),
 
             const SizedBox(height: 16),
@@ -65,12 +79,7 @@ class AssignmentFormCard extends StatelessWidget {
               decoration: _inputDecoration(),
               items:
                   vm.workTypes
-                      .map(
-                        (e) => DropdownMenuItem(
-                          value: e,
-                          child: Text(e == "sweeping" ? "كنس" : "رفع"),
-                        ),
-                      )
+                      .map((e) => DropdownMenuItem(value: e, child: Text(e)))
                       .toList(),
               onChanged: (v) {
                 if (v != null) vm.setWorkType(v);
@@ -86,7 +95,9 @@ class AssignmentFormCard extends StatelessWidget {
 
             DropdownButtonFormField<int>(
               value:
-                  vm.supervisors.any((s) => s.id == vm.selectedSupervisorId)
+                  vm.filteredSupervisors.any(
+                        (s) => s.id == vm.selectedSupervisorId,
+                      )
                       ? vm.selectedSupervisorId
                       : null,
               dropdownColor: Colors.white,
@@ -95,7 +106,7 @@ class AssignmentFormCard extends StatelessWidget {
                 hintText: "اختر المشرف المسؤول",
               ),
               items:
-                  vm.supervisors.map((s) {
+                  vm.filteredSupervisors.map((s) {
                     return DropdownMenuItem<int>(
                       value: s.id,
                       child: Text(s.name),

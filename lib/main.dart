@@ -141,6 +141,7 @@ class MyApp extends StatelessWidget {
       title: 'نظام إدارة البلاغات',
       theme: ThemeData(
         useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xfff6f8fb),
         primaryColor: const Color(0xFF10B981),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF059669),
